@@ -16,7 +16,19 @@ SENTENCE = (
 )
 
 
+def check_entry_gates(sentence: str) -> None:
+    # Competition gates: one sentence, at most 30 words, and the
+    # written output must be 1-200 characters (plus the newline).
+    # Fail loudly instead of submitting an entry that breaks them.
+    words = sentence.split()
+    if len(words) > 30:
+        raise ValueError(f"entry is {len(words)} words, over the 30-word limit")
+    if not 1 <= len(sentence) <= 200:
+        raise ValueError(f"entry is {len(sentence)} chars, outside the 1-200 range")
+
+
 def main() -> None:
+    check_entry_gates(SENTENCE)
     output_dir = os.environ.get("MAKEFUN_OUTPUT_DIR") or "/output"
     os.umask(0o022)
     os.makedirs(output_dir, exist_ok=True)
